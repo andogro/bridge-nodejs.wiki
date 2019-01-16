@@ -67,10 +67,10 @@ Token deployment is completed
 9. Copy the [Foreign] ERC20 Token from the step above. Paste into BlockScout (be sure to select Kovan network from dropdown) to verify token creation.
 
 10. Change .env parameters for Sokol (Home Network) deployment
-   1. `vim deploy/.env`
-   2. Change TOKEN_NAME to 'Demo Token in Sokol'
-   3. Paste in FOREIGN_ERC20_TOKEN_ADDRESS from step 7
-   4. Save
+    1. `vim deploy/.env`
+    2. Change TOKEN_NAME to 'Demo Token in Sokol'
+    3. Paste in FOREIGN_ERC20_TOKEN_ADDRESS from step 7
+    4. Save
 
 11. Deploy the contract `./deploy.sh`  <show output>
 
