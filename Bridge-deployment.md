@@ -13,11 +13,7 @@ An additional tutorial which uses Truffle to create sample smart contracts is lo
 
 For this example we will use a single ETH address - multiple addresses will typically be used for a production setup. 
 
-1. Prepare a temporary ETH address for deployment by creating a new wallet account. There are several ways to do this - here we use MyEtherWallet.com. This wallet address will be used:
-* for deploying bridge contracts to both networks
-* as the bridge contracts management wallet
-* as the validator's wallet address
-
+1. Prepare a temporary ETH address for deployment by creating a new wallet account. This wallet address will be used for deploying bridge contracts to both networks, as the bridge contracts management wallet, and as the validator's wallet address.  There are several ways to do this - here we use MyEtherWallet.com. 
    1. Go to MyEtherWallet.com, enter an easy to remember password, and click Create New Wallet
    2. Download the keystore file and access your wallet using this file
    3. Save the wallet address and private key in a text file.
