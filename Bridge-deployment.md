@@ -1,6 +1,6 @@
-The following provides an example installation of the ERC20-to-ERC20 Bridge, using the POA Sokol and Ethereum Kovan testnets. We use Docker containers to simplify the Bridge oracle deployment.
+The following provides an example installation of the Bridge, using the POA Sokol and Ethereum Kovan testnets. We use Docker containers to simplify the Bridge oracle deployment. This tutorial covers settings for all 3 modes of deployment.
 
-An additional tutorial which uses truffle to create sample smart contracts is located [here](https://beta.kauri.io/article/19072f7340184628b47c0d86e7feac6d). 
+An additional tutorial which uses Truffle to create sample smart contracts is located [here](https://beta.kauri.io/article/19072f7340184628b47c0d86e7feac6d). 
 
 ## Requirements
 
@@ -13,15 +13,14 @@ An additional tutorial which uses truffle to create sample smart contracts is lo
 
 For this example we will use a single ETH address - multiple addresses will typically be used for a production setup. 
 
-1. Prepare a temporary ETH address for deployment by creating a new wallet account. There are several ways to do this - here we use MyEtherWallet.com.
+1. Prepare a temporary ETH address for deployment by creating a new wallet account. There are several ways to do this - here we use MyEtherWallet.com. This wallet address will be used:
+* for deploying bridge contracts to both networks
+* as the bridge contracts management wallet
+* as the validator's wallet address
+
    1. Go to MyEtherWallet.com, enter an easy to remember password, and click Create New Wallet
    2. Download the keystore file and access your wallet using this file
    3. Save the wallet address and private key in a text file.
-
-This wallet address will be used:
-* for deploying bridge contracts to both networks
-* as the bridge contracts management wallet
-* as the validator's wallet address(es)
 
 2. Fund the test accounts.
    1. Fund the Home account using the [POA Sokol Faucet](https://faucet-sokol.herokuapp.com/)
@@ -34,24 +33,25 @@ This wallet address will be used:
    1.  `git clone https://github.com/poanetwork/poa-bridge-contracts`
    2.  `cd poa-bridge-contracts`
    3.  Copy the example deploy.env file `cp deploy.env example deploy/.env`
-   4.  Set deployment parameters in the new file `vim deploy/.env` as follows:
-       1. Comment out `BRIDGE_MODE=NATIVE_TO_ERC`
-       2. Add `DEPLOYMENT_ACCOUNT_PRIVATE_KEY` from text file
-       3. Add a name for `BRIDGEABLE_TOKEN_NAME` and `BRIDGEABLE_TOKEN_SYMBOL`
-       4. Change urls - for this example keep `HOME_RPC_URL` as sokol and change `FOREIGN_RPC_URL` to kovan.infura.io
-       5. Copy address from text file and add to Home and Foreign parameters: 
-          * `HOME_OWNER_MULTISIG`
-          * `HOME_UPGRADEABLE_ADMIN_VALIDATORS`
-          * `HOME_UPGRADEABLE_ADMIN_BRIDGE`
-          * `FOREIGN_OWNER_MULTISIG`
-          * `FOREIGN_UPGRADEABLE_ADMIN_VALIDATORS`
-          * `FOREIGN_UPGRADEABLE_ADMIN_BRIDGE`
-          * `VALIDATORS` _Note: If using multiple wallet addresses, separate with a space.
-       6. Change limits for FOREIGN_DAILY_LIMIT, FOREIGN_MAX_AMOUNT_PER_TX and MIN_AMOUNT to 0
-       7. Reduce Home limits to 5000000000000000 (remove 2 zeros from example file)
-       8. Change FOREIGN_REQUIRED_BLOCK_CONFIRMATIONS to 1
-       9. Remove parenthesis for BRIDGE_TOKEN_DECIMALS - should be 18
-       10. Save the file.
+   4.  Set deployment parameters in the new file `vim deploy/.env`
+       1. **ERC20 - ERC20**
+          1. Use `BRIDGE_MODE=ERC_TO_ERC`, comment out or delete other modes
+          2. Add `DEPLOYMENT_ACCOUNT_PRIVATE_KEY` from text file
+          3. Add a name for `BRIDGEABLE_TOKEN_NAME` and `BRIDGEABLE_TOKEN_SYMBOL`
+          4. Change urls - for this example keep `HOME_RPC_URL` as sokol and change `FOREIGN_RPC_URL` to kovan.infura.io
+          5. Copy address from text file and add to Home and Foreign parameters: 
+             * `HOME_OWNER_MULTISIG`
+             * `HOME_UPGRADEABLE_ADMIN_VALIDATORS`
+             * `HOME_UPGRADEABLE_ADMIN_BRIDGE`
+             * `FOREIGN_OWNER_MULTISIG`
+             * `FOREIGN_UPGRADEABLE_ADMIN_VALIDATORS`
+             * `FOREIGN_UPGRADEABLE_ADMIN_BRIDGE`
+             * `VALIDATORS` _Note: If using multiple wallet addresses, separate with a space.
+          6. Change limits for FOREIGN_DAILY_LIMIT, FOREIGN_MAX_AMOUNT_PER_TX and MIN_AMOUNT to 0
+          7. Reduce Home limits to 5000000000000000 (remove 2 zeros from example file)
+          8. Change FOREIGN_REQUIRED_BLOCK_CONFIRMATIONS to 1
+          9. Remove parenthesis for BRIDGE_TOKEN_DECIMALS - should be 18
+          10. Save the file.
 
 5. Prepare the Docker container:  docker -compose up --build
    
