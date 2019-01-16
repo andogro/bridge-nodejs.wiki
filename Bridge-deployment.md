@@ -25,11 +25,11 @@ For this example we will use a single ETH address - multiple addresses will typi
 3. Create an empty folder for setting up your bridge. In this example we call it `sokol-kovan-bridge`.
 `mkdir sokol-kovan-bridge && cd sokol-kovan-bridge`  
 
-4. Set parameters for the Sokol <-> Kovan Bridge contracts.
-   1.  `git clone https://github.com/poanetwork/poa-bridge-contracts`
-   2.  `cd poa-bridge-contracts`
-   3.  Copy the example deploy.env file `cp deploy.env example deploy/.env`
-   4.  Set deployment parameters in the new file `vim deploy/.env`
+4. Clone contracts repository. `git clone https://github.com/poanetwork/poa-bridge-contracts` && `cd poa-bridge-contracts`
+
+5. Copy the example deploy.env file `cp deploy.env example deploy/.env`
+
+6. Set deployment parameters in the new file `vim deploy/.env`
        1. **ERC20 - ERC20**
           1. Use `BRIDGE_MODE=ERC_TO_ERC`, comment out or delete other modes
           2. Add `DEPLOYMENT_ACCOUNT_PRIVATE_KEY` from text file
@@ -49,26 +49,26 @@ For this example we will use a single ETH address - multiple addresses will typi
           9. Remove parenthesis for BRIDGE_TOKEN_DECIMALS - should be 18
           10. Save the file.
 
-5. Prepare the Docker container:  docker -compose up --build
+7. Prepare the Docker container:  docker -compose up --build
    
-6. Deploy a test token:  `./deploy.sh token`  Note: Accounts must be funded (step 2).
+8. Deploy a test token:  `./deploy.sh token`  Note: Accounts must be funded (step 2).
 <show output>
 
-7. Copy the FOREIGN_ERC20_TOKEN_ADDRESS from the step above. Paste into BlockScout to verify contract creation.
+9. Copy the FOREIGN_ERC20_TOKEN_ADDRESS from the step above. Paste into BlockScout to verify contract creation.
 
-8. Change .env parameters for Kovan deployment
+10. Change .env parameters for Kovan deployment
    1. `vim deploy/.env`
    2. Change TOKEN_NAME to 'Demo Token in Kovan'
    3. Paste in FOREIGN_ERC20_TOKEN_ADDRESS from step 7
    4. Save
 
-9. Deploy the contract `./deploy.sh  <show output>
+11. Deploy the contract `./deploy.sh  <show output>
 
-10. Under set bridge contract on ERC677BridgeToken there is a pending txHash. Copy this item and check in blockscout
+12. Under set bridge contract on ERC677BridgeToken there is a pending txHash. Copy this item and check in blockscout
 
     * When deployment is finished, check that the `bridgeDeploymentResults.json` file exists in the `poa-bridge-contracts/deploy` directory and includes the bridge contract addresses.  
 
-5. Install and run the POA Token Bridge.
+13. Install and run the POA Token Bridge.
     * Got to the `sokol-kovan-bridge` folder and `git clone https://github.com/poanetwork/token-bridge`
     * Follow instructions in the [POA Token Bridge repo](https://github.com/poanetwork/token-bridge).
 
