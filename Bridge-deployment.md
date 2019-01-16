@@ -30,24 +30,24 @@ For this example we will use a single ETH address - multiple addresses will typi
 5. Copy the example deploy.env file `cp deploy.env example deploy/.env`
 
 6. Set deployment parameters in the new file `vim deploy/.env`
-       1. **ERC20 - ERC20**
-          1. Use `BRIDGE_MODE=ERC_TO_ERC`, comment out or delete other modes
-          2. Add `DEPLOYMENT_ACCOUNT_PRIVATE_KEY` from text file
-          3. Add a name for `BRIDGEABLE_TOKEN_NAME` and `BRIDGEABLE_TOKEN_SYMBOL`
-          4. Change urls - for this example keep `HOME_RPC_URL` as sokol and change `FOREIGN_RPC_URL` to kovan.infura.io
-          5. Copy address from text file and add to Home and Foreign parameters: 
-             * `HOME_OWNER_MULTISIG`
-             * `HOME_UPGRADEABLE_ADMIN_VALIDATORS`
-             * `HOME_UPGRADEABLE_ADMIN_BRIDGE`
-             * `FOREIGN_OWNER_MULTISIG`
-             * `FOREIGN_UPGRADEABLE_ADMIN_VALIDATORS`
-             * `FOREIGN_UPGRADEABLE_ADMIN_BRIDGE`
-             * `VALIDATORS` _Note: If using multiple wallet addresses, separate with a space.
-          6. Change limits for FOREIGN_DAILY_LIMIT, FOREIGN_MAX_AMOUNT_PER_TX and MIN_AMOUNT to 0
-          7. Reduce Home limits to 5000000000000000 (remove 2 zeros from example file)
-          8. Change FOREIGN_REQUIRED_BLOCK_CONFIRMATIONS to 1
-          9. Remove parenthesis for BRIDGE_TOKEN_DECIMALS - should be 18
-          10. Save the file.
+   1. **ERC20 - ERC20**
+      1. Use `BRIDGE_MODE=ERC_TO_ERC`, comment out or delete other modes
+      2. Add `DEPLOYMENT_ACCOUNT_PRIVATE_KEY` from text file
+      3. Add a name for `BRIDGEABLE_TOKEN_NAME` and `BRIDGEABLE_TOKEN_SYMBOL`
+      4. Change urls - for this example keep `HOME_RPC_URL` as sokol and change `FOREIGN_RPC_URL` to kovan.infura.io
+      5. Copy address from text file and add to Home and Foreign parameters: 
+         * `HOME_OWNER_MULTISIG`
+         * `HOME_UPGRADEABLE_ADMIN_VALIDATORS`
+         * `HOME_UPGRADEABLE_ADMIN_BRIDGE`
+         * `FOREIGN_OWNER_MULTISIG`
+         * `FOREIGN_UPGRADEABLE_ADMIN_VALIDATORS`
+         * `FOREIGN_UPGRADEABLE_ADMIN_BRIDGE`
+         * `VALIDATORS` _Note: If using multiple wallet addresses, separate with a space.
+      6. Change limits for FOREIGN_DAILY_LIMIT, FOREIGN_MAX_AMOUNT_PER_TX and MIN_AMOUNT to 0
+      7. Reduce Home limits to 5000000000000000 (remove 2 zeros from example file)
+      8. Change FOREIGN_REQUIRED_BLOCK_CONFIRMATIONS to 1
+      9. Remove parenthesis for BRIDGE_TOKEN_DECIMALS - should be 18
+      10. Save the file.
 
 7. Prepare the Docker container:  docker -compose up --build
    
