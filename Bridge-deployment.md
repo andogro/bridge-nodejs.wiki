@@ -142,7 +142,13 @@ BRIDGE UI
 
 17. git clone https://github.com/poanetwork/bridge-ui.git && cd bridge-ui
 
-18. 
+Update submodules
+git submodule update --init --recursive --remote
+Install dependencies
+npm install
+Create a .env file from the example file.env.example
+cp .env.example .env
+Insert the addresses from the bridgeDeploymentResults.json file into the .env file. cat ../poa-bridge-contracts/deploy/bridgeDeploymentResults.json
 
 
 
