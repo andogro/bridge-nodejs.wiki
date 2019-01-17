@@ -43,8 +43,7 @@ For this example we will use a single ETH address - multiple addresses will typi
          * `FOREIGN_UPGRADEABLE_ADMIN_VALIDATORS`
          * `FOREIGN_UPGRADEABLE_ADMIN_BRIDGE`
          * `VALIDATORS`
-      6. Change limits for FOREIGN_DAILY_LIMIT, FOREIGN_MAX_AMOUNT_PER_TX and MIN_AMOUNT to 0
-      7. Reduce HOME_MIN_AMOUNT_PER_TX limits to 5000000000000000
+      7. Reduce FOREIGN & HOME_MIN_AMOUNT_PER_TX limits to 5000000000000000
       8. Change FOREIGN_REQUIRED_BLOCK_CONFIRMATIONS to 1
       9. Add placeholder address to FOREIGN_ERC20_TOKEN_ADDRESS. use 0x followed by 40 characters, for example: 0xcafecafecafecafecafecafecafecafecafecafe
       10. Comment out or delete BLOCK_REWARD_ADDRESS
@@ -56,10 +55,10 @@ For this example we will use a single ETH address - multiple addresses will typi
 
 ```Bash example
 [Foreign] deploying ERC20 token
-pending txHash 0x3fd5f3daa4c37a1dbfb1da76d33b72da22c36fc4292366dda826c79f3f232cd8
-[Foreign] ERC20 Token:  0x8E50a077d06605d605945480aC46DB5f7617cAf7
-[Foreign] minting 100 tokens and transfer them to  0xCB82963eF12467A3078EBDDBC60ebdf5a25cD861
-pending txHash 0xcbf7cae5aa83328e5887dfb39e41c003dfcdad51b0b48a08aa6b1e45368ecbac
+pending txHash 0x...
+[Foreign] ERC20 Token:  0x...
+[Foreign] minting 100 tokens and transfer them to  0x...
+pending txHash 0x....
 
 Token deployment is completed
 ```
@@ -72,32 +71,79 @@ Token deployment is completed
     3. Paste in FOREIGN_ERC20_TOKEN_ADDRESS from step 7
     4. Save
 
-11. Deploy the contract `./deploy.sh`  <show output>
+11. Deploy the contract `./deploy.sh`. When contracts are deployed successfully, you will see the output.
+```
+Deployment has been completed.
 
-12. Under set bridge contract on ERC677BridgeToken there is a pending txHash. Copy this item and check in blockscout
+[   Home  ] HomeBridge: 0x... at block <block number>
+[   Home  ] ERC677 Bridgeable Token: 0x....
+[ Foreign ] ForeignBridge: 0x.... at block <block number>
+[ Foreign ] ERC20 Token: 0x....
+Contracts Deployment have been saved to `bridgeDeploymentResults.json`
+{
+    "homeBridge": {
+        "address": "0x...",
+        "deployedBlockNumber": <block_number>,
+        "erc677": {
+            "address": "0x..."
+        }
+    },
+    "foreignBridge": {
+        "address": "0x...",
+        "deployedBlockNumber": <block number>
+    }
+}
+```
+12. Copy the JSON output and paste into a text file.
 
-    * When deployment is finished, check that the `bridgeDeploymentResults.json` file exists in the `poa-bridge-contracts/deploy` directory and includes the bridge contract addresses.  
+TOKEN BRIDGE 
 
-13. Install and run the POA Token Bridge.
-    * Go to the `sokol-kovan-bridge` folder and `git clone https://github.com/poanetwork/token-bridge`
-    * Follow instructions in the [POA Token Bridge repo](https://github.com/poanetwork/token-bridge).
+13. Install and run the POA Token Bridge. Go to the `sokol-kovan-bridge` folder and `git clone https://github.com/poanetwork/token-bridge && cd token-bridge`
 
-If successful, you will see bridge processes run when you issue a command. For example, run `npm run watcher:signature-request`
+14. Copy .env.example file `cp .env.example .env`
 
-**Example NPM Output:**
-```bash
-[1539195000507] INFO (watcher-signature-request): Connected to redis
-[1539195000545] INFO (watcher-signature-request): Connected to amqp Broker
-[1539195006085] INFO (watcher-signature-request): Found 0 UserRequestForSignature events
-[1539195011467] INFO (watcher-signature-request): Found 0 UserRequestForSignature events
+15. Update variables in .env according to JSON output in step 12:
+**ERC20_to_ERC20**
+* HOME_RPC_URL
+* FOREIGN_RPC_URL
+* HOME_BRIDGE_ADDRESS
+* FOREIGN_BRIDGE_ADDRESS
+* ERC20_TOKEN_ADDRESS
+* VALIDATOR_ADDRESS_PRIVATE_KEY
+* HOME_START_BLOCK
+* FOREIGN_START_BLOCK
+
+16. Use Docker to start Bridge Processes:
+
+Build: 
+VALIDATOR_ADDRESS=<validator address> VALIDATOR_ADDRESS_PRIVATE_KEY=<validator address private key> docker-compose up -d --build
+
+Run Requests:
+
+VALIDATOR_ADDRESS=<validator address> VALIDATOR_ADDRESS_PRIVATE_KEY=<private key> docker-compose exec bridge_affirmation npm run watcher:signature-request
+
+```
+$ docker-compose exec bridge_affirmation npm run watcher:signature-request
+$ docker-compose exec bridge_affirmation npm run watcher:collected-signatures
+$ docker-compose exec bridge_affirmation npm run watcher:affirmation-request
+$ docker-compose exec bridge_affirmation npm run sender:home
+$ docker-compose exec bridge_affirmation npm run sender:foreign
 ```
 
-**Example Docker Output:**
-
-**Note:** The output will depend on your Docker configuration. You may need to access the container logs to view.
+Example Output:  **Note:** The output will depend on your Docker configuration. You may need to access the container logs to view.
 
 ```bash
 {"level":30,"time":1539366879816,"msg":"Connected to redis","validator":"0x..........","name":"watcher-signature-request","v":1}
 {"level":30,"time":1539366879880,"msg":"Connected to amqp Broker","validator":"0x..........","name":"watcher-signature-request","v":1}
 {"level":30,"time":1539366885587,"msg":"Found 0 UserRequestForSignature events","validator":"0x..........","name":"watcher-signature-request","v":1}
 ```
+
+BRIDGE UI
+
+17. git clone https://github.com/poanetwork/bridge-ui.git && cd bridge-ui
+
+18. 
+
+
+
+
