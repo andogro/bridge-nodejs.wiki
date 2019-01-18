@@ -1,4 +1,4 @@
-The following provides an example installation of the Bridge, using the POA Sokol and Ethereum Kovan testnets. We use Docker containers to simplify the Bridge oracle deployment. This tutorial covers settings for all 3 modes of deployment.
+The following provides an example installation of an ERC20-ERC20 bridge, using the POA Sokol and Ethereum Kovan testnets. We use Docker containers to simplify TokenBridge deployment. 
 
 An additional tutorial which uses Truffle to create sample smart contracts is located [here](https://beta.kauri.io/article/19072f7340184628b47c0d86e7feac6d). Note this tutorial uses older versions of the contracts.
 
