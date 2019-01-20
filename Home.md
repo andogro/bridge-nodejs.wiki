@@ -4,6 +4,20 @@ The POA Bridge allows users to transfer assets between two chains in the Ethereu
 
 Cross-chain bridges provide the potential for scalability and connection - interoperatility - between previously siloed Ethereum networks. Please see the [FAQs](https://poanet.zendesk.com/hc/en-us/categories/360000349273-POA-Bridge) for general information about POA Bridge usage.
 
-   Chain and Network Definitions
-   Bridge Modes
-   Bridge Components
+*    Chain and Network Definitions
+*    Bridge Modes
+
+## POA Bridge Components
+
+The POA Bridge is comprised of several elements located in different POA Network repositories. 
+
+* **TokenBridge**. Listens to events and sends transactions to authorize asset transfers. 
+     Repo | Documentation
+* **Bridge Smart Contracts**. Manages bridge validators, collects signatures, and confirms asset relay and disposal.
+    Repo | Documentation
+* **Bridge UI Application**. A DApp GUI to transfer tokens and coins between chains.
+     Repo | Documentation
+* **Bridge Monitor**. A tool for checking balances and unprocessed events in bridged networks.
+    Repo | Documentation
+* **Bridge Deployment Playbooks**. Manages configuration instructions for remote deployments.
+    Repo | Documentation
