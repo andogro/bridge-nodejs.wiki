@@ -1,3 +1,4 @@
+The Bridge can be configured to support several modes.
 
 * **Native to ERC20**: An EVM sidechain coin is converted to an ERC-20 token on the Ethereum network. When a bridge transfer is initiated from the Native side, coins are locked on the Native sidechain and minted on the Ethereum network. When bridged in the opposite direction, tokens are burned on the Foreign side and unlocked in the Native network. The POA to POA20 Bridge uses this mode.
 
