@@ -1,5 +1,5 @@
 * Home
-  * Chain and Network Definitions
+  * [[Chain and Network Definitions|network-definitions]]
   * Bridge Modes
 * Getting Started
 * Bridge Components
