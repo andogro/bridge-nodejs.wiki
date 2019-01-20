@@ -7,7 +7,7 @@
   * [[TokenBridge|tokenbridge]]
     * Architecture
     * Installation
-  * Bridge UI
+  * [[Bridge UI|Bridge-UI-Application]]
   * Bridge Monitor
   * Bridge Playbooks
 * [[Tutorials|tutorials]]
