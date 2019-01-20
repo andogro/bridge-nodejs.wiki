@@ -4,6 +4,8 @@
 * [[Getting Started|getting-started]]
 * [[Bridge Components|bridge-components]]
   * [[Smart Contracts|bridge-smart-contracts]]
+    * Docker Deployment
+    * [[Node JS Deployment|NodeJS-Smart-Contract-Deployment]]
   * [[TokenBridge|tokenbridge]]
     * Architecture
     * Installation
