@@ -6,7 +6,7 @@ Cross-chain bridges provide the potential for scalability and connection - inter
 
 ### General Information
 *    [[Chain and Network Definitions|network-definitions]]: A bridge is created between 2 networks, referred to as a Native (or Home) Network and a Foreign network. 
-*    [[Bridge Modes|bridge-modes]] A bridge can be configured for several different network configurations. This includes a Native-to-ERC20 Bridge, an ERC20-to-ERC20 bridge, and an ERC20-to-Native Bridge.
+*    [[Bridge Modes|bridge-modes]]: A bridge can be configured for several different network configurations. This includes a Native-to-ERC20 Bridge, an ERC20-to-ERC20 bridge, and an ERC20-to-Native Bridge.
 
 ## Bridge Components
 The bridge consists of several components, including smart contracts, an event listener, and an optional UI. See the [[Bridge Components|bridge-components]] section for more information regarding each component.
