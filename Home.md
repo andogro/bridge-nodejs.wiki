@@ -4,10 +4,10 @@ The POA Bridge allows users to transfer assets between two chains in the Ethereu
 
 Cross-chain bridges provide the potential for scalability and connection - interoperatility - between previously siloed Ethereum networks. Please see the [FAQs](https://poanet.zendesk.com/hc/en-us/categories/360000349273-POA-Bridge) for general information about POA Bridge usage.
 
-General Information
-*    Chain and Network Definitions
-*    Bridge Modes
+### General Information
+*    [[Chain and Network Definitions|]]: A bridge is created between 2 networks, referred to as a Native (or Home) Network and a Foreign network. 
+*    [[Bridge Modes|bridge-modes]] A bridge can be configured for several different network configurations. This includes a Native-to-ERC20 Bridge, an ERC20-to-ERC20 bridge, and an ERC20-to-Native Bridge.
 
 ## Bridge Configuration
-The bridge consists of several components, including smart contracts and an event listener. See the Bridge Configuration section for more information regarding each component.
+The bridge consists of several components, including smart contracts, an event listener, and an optional UI. See the Bridge Configuration section for more information regarding each component.
 
