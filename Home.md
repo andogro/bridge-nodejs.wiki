@@ -1,20 +1,23 @@
-The POA Bridge allows users to transfer assets between two chains in the Ethereum ecosystem. It is composed of several elements which are located in different POA Network repositories:
+## What is the POA Bridge
 
-## Bridge Elements
+The POA Bridge allows users to transfer assets between two chains in the Ethereum ecosystem. Coins are locked in one network and representative tokens are minted in another. When the process is reversed, the representative tokens are burned on the network where there were minted, and the locked coins are released.
 
-* TokenBridge. A NodeJS oracle responsible for listening to events and sending transactions to authorize asset transfers.
-* POA Bridge Smart Contracts. Used to manage bridge validators, collect signatures, and confirm asset relay and disposal.
-* Bridge UI Application. A DApp GUI to transfer tokens and coins between chains.
-* Bridge Monitor. A tool for checking balances and unprocessed events in bridged networks.
-* Bridge Deployment Playbooks. Manages configuration instructions for remote deployments.
+Cross-chain bridges provide the potential for scalability and connection - interoperatility - between previously siloed Ethereum networks. Please see the (FAQs)[https://poanet.zendesk.com/hc/en-us/categories/360000349273-POA-Bridge] for general information about POA Bridge usage.
 
-## Interoperability
+   Chain and Network Definitions
+   Bridge Modes
 
-Interoperability is the ability to share resources between networks. The POA Bridge is an interoperability protocol where users can transfer value (ERC20 compatible tokens and network coins) between chains in the Ethereum ecosystem.  This creates opportunities to use different chains for different purposes. For example, smart contracts can allocate resource intensive operations to a sidechain where transactions are fast and inexpensive.
+## POA Bridge Elements
 
-## Network Definitions
-Bridging occurs between two networks.
+The POA Bridge is comprised of several elements located in different POA Network repositories. 
 
-Home - or Native - is a network with fast and inexpensive operations. All bridge operations to collect validator confirmations are performed on this side of the bridge.
-
-Foreign can be any chain, but generally refers to the Ethereum mainnet.
+* **TokenBridge**. Listens to events and sends transactions to authorize asset transfers. 
+    :bridge_at_night: Repo | :green_book: Documentation
+* **Bridge Smart Contracts**. Manages bridge validators, collects signatures, and confirms asset relay and disposal.
+    :bridge_at_night: Repo | :green_book:Documentation
+* **Bridge UI Application**. A DApp GUI to transfer tokens and coins between chains.
+    :bridge_at_night: Repo | :green_book: Documentation
+* **Bridge Monitor**. A tool for checking balances and unprocessed events in bridged networks.
+   :bridge_at_night: Repo | :green_book: Documentation
+* **Bridge Deployment Playbooks**. Manages configuration instructions for remote deployments.
+    :bridge_at_night: Repo | :green_book: Documentation
