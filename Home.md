@@ -9,7 +9,9 @@ Cross-chain bridges provide the potential for scalability and connection - inter
 *    [[Bridge Modes|bridge-modes]]: A bridge can be configured for several different network configurations. This includes a Native-to-ERC20 Bridge, an ERC20-to-ERC20 bridge, and an ERC20-to-Native Bridge.
 
 ## Bridge Components
-The bridge consists of several components, including smart contracts, an event listener, and an optional UI. See the [[Bridge Components|bridge-components]] section for more information regarding each component.
+The bridge consists of several components, including smart contracts, an event handler, and an optional UI. See the [[Bridge Components|bridge-components]] section for more information regarding each component.
+
+The TokenBridge event handler is a NodeJS application, and the smart contracts are written in Solidity.
 
 ## Configuration
 See the Getting Started section and Tutorials for information on configuration and bridge deployment.
