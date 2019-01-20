@@ -28,5 +28,5 @@ cp .env.example .env
 6. Ensure funds exist in the deployment accounts of both the Home and Foreign networks. This includes Ether to pay for gas costs as required.
 7. Deploy the contracts
 ```
-Run node deploy.js.
+node deploy.js.
 ```
