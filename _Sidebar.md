@@ -9,7 +9,7 @@
     * Installation
   * [[Bridge UI|Bridge-UI-Application]]
   * [[Bridge Monitor|Bridge-Monitor]]
-  * Bridge Playbooks
+  * [[Deployment Playbooks|Bridge-Deployment-Playbooks]]
 * [[Tutorials|tutorials]]
   * Native to ERC20
   * [[ERC20 to ERC20|Example-ERC20-to-ERC20-Bridge-Deployment]]
