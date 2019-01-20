@@ -7,7 +7,7 @@ Cross-chain bridges provide the potential for scalability and connection - inter
    Chain and Network Definitions
    Bridge Modes
 
-## POA Bridge Elements
+## POA Bridge Components
 
 The POA Bridge is comprised of several elements located in different POA Network repositories. 
 
