@@ -1,6 +1,17 @@
 The following provides an example installation of an ERC20-ERC20 bridge, using the POA Sokol and Ethereum Kovan testnets. We use Docker containers to simplify TokenBridge deployment. 
 
-An additional tutorial which uses Truffle to create sample smart contracts is located [here](https://beta.kauri.io/article/19072f7340184628b47c0d86e7feac6d). Note this tutorial uses older versions of the contracts.
+An additional tutorial which uses Truffle to create sample smart contracts is located [here](https://beta.kauri.io/article/19072f7340184628b47c0d86e7feac6d). **Note:** the truffle tutorial uses previous versions of the contracts.
+
+## Repositories
+
+* Bridge Smart Contracts: https://github.com/poanetwork/poa-bridge-contracts  
+  [Release: 1.2](https://github.com/poanetwork/poa-bridge-contracts/releases/tag/1.2)
+
+* TokenBridge: https://github.com/poanetwork/token-bridge.git 
+  [Release: 1.1.0](https://github.com/poanetwork/token-bridge/releases/tag/1.1.0)
+
+* Bridge UI: https://github.com/poanetwork/bridge-ui . 
+  [Release: 2.0.0](https://github.com/poanetwork/bridge-ui/releases/tag/2.0.0)
 
 ## Requirements
 
@@ -9,7 +20,9 @@ An additional tutorial which uses Truffle to create sample smart contracts is lo
 * NPM
 * Nifty Wallet
 
-## Example Setup
+## Example
+
+### Setup
 
 For this example we will use a single ETH address - multiple addresses will typically be used for a production setup. 
 
@@ -24,6 +37,8 @@ For this example we will use a single ETH address - multiple addresses will typi
 
 3. Create an empty folder for setting up your bridge. In this example we call it `sokol-kovan-bridge`.
 `mkdir sokol-kovan-bridge && cd sokol-kovan-bridge`  
+
+### Smart Contracts
 
 4. Clone contracts repository. `git clone https://github.com/poanetwork/poa-bridge-contracts && cd poa-bridge-contracts`
 
@@ -96,7 +111,7 @@ Contracts Deployment have been saved to `bridgeDeploymentResults.json`
 ```
 12. Copy the JSON output and paste into a text file.
 
-TOKEN BRIDGE 
+### TOKEN BRIDGE 
 
 13. Install and run the POA Token Bridge. Go to the `sokol-kovan-bridge` folder and `git clone https://github.com/poanetwork/token-bridge && cd token-bridge`
 
@@ -138,7 +153,7 @@ Example Output:  **Note:** The output will depend on your Docker configuration. 
 {"level":30,"time":1539366885587,"msg":"Found 0 UserRequestForSignature events","validator":"0x..........","name":"watcher-signature-request","v":1}
 ```
 
-BRIDGE UI
+### BRIDGE UI
 
 17. git clone https://github.com/poanetwork/bridge-ui.git && cd bridge-ui
 
