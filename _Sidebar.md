@@ -1,6 +1,6 @@
 * Home
   * [[Chain and Network Definitions|network-definitions]]
-  * Bridge Modes
+  * [[Bridge Modes|bridge-modes]]
 * Getting Started
 * Bridge Components
   * TokenBridge
