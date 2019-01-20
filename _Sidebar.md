@@ -8,7 +8,7 @@
     * Architecture
     * Installation
   * [[Bridge UI|Bridge-UI-Application]]
-  * Bridge Monitor
+  * [[Bridge Monitor|Bridge-Monitor]]
   * Bridge Playbooks
 * [[Tutorials|tutorials]]
   * Native to ERC20
