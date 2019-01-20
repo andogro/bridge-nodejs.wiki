@@ -3,10 +3,10 @@
   * [[Bridge Modes|bridge-modes]]
 * [[Getting Started|getting-started]]
 * [[Bridge Components|bridge-components]]
+  * [[Smart Contracts|smart-contracts]]
   * [[TokenBridge|tokenbridge]]
     * Architecture
     * Installation
-  * Smart Contracts
   * Bridge UI
   * Bridge Monitor
   * Bridge Playbooks
