@@ -2,7 +2,7 @@ The deployment setup will vary based on the type of bridge you are deploying. [T
 
 * Configure and deploy the POA Bridge Smart Contracts.
 
-* Deploy the the TokenBridge to watch events and process transfer calls.
+* Deploy the TokenBridge to watch events and process transfer calls.
 
 * Deploy the optional Bridge UI.
 
