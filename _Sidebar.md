@@ -12,5 +12,5 @@
   * Bridge Playbooks
 * [[Tutorials|tutorials]]
   * Native to ERC20
-  * [[ERC20 to ERC20|Example-ERC20-ERC20-Bridge-Deployment]]
+  * [[ERC20 to ERC20|Example-ERC20-to-ERC20-Bridge-Deployment]]
   * [[ERC20 to Native|ERC20-to-Native-Example-Setup]]
