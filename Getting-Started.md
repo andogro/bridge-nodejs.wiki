@@ -8,9 +8,11 @@ The deployment setup will vary based on the type of bridge you are deploying.  [
 
 * Launch the bridge monitor.
 
+Detailed instructions for configuring and launching each component are located in their section.
+
 ## Requirements:
 
-The tutorial examples use Docker as well as NodeJS. This is the recommended toolset, although it is possible to configure and deploy only using NodeJS and NPM.
+The tutorial examples use Docker and NodeJS. This is the recommended toolset, although it is possible to configure and deploy only using NodeJS and NPM.
 
 * NodeJS
 * Docker (optional but recommended)
