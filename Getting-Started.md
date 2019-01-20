@@ -8,3 +8,16 @@ The deployment setup will vary based on the type of bridge you are deploying.  [
 
 * Launch the bridge monitor.
 
+## Requirements:
+
+The tutorial examples use Docker as well as NodeJS. This is the recommended toolset, although it is possible to configure and deploy only using NodeJS and NPM.
+
+* NodeJS
+* Docker (optional but recommended)
+* Nifty Wallet or Metamask
+
+
+
+
+
+
