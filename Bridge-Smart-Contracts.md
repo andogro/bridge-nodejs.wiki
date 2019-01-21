@@ -1,1 +1,1 @@
-Smart Contracts here
+The Bridge smart contracts collect bridge validator's signatures to approve and facilitate relay operations.
