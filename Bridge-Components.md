@@ -2,8 +2,7 @@
 
 The POA Bridge is comprised of several elements located in different POA Network repositories. 
 
-* **Bridge Smart Contracts**. Manages bridge validators, collects signatures, and confirms asset relay and disposal.  
-  [Repo](https://github.com/poanetwork/poa-bridge-contracts) | Documentation
+* **Bridge Smart Contracts**. Manages bridge validators, collects signatures, and confirms asset relay and disposal.  [Repo](https://github.com/poanetwork/poa-bridge-contracts) | Documentation
 
 * **TokenBridge**. Listens to events and sends transactions to authorize asset transfers. 
      [Repo](https://github.com/poanetwork/token-bridge) | Documentation
