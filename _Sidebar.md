@@ -1,4 +1,4 @@
-* Home
+* [[Home|wiki]]
   * [[Chain and Network Definitions|network-definitions]]
   * [[Bridge Modes|bridge-modes]]
 * [[Getting Started|getting-started]]
