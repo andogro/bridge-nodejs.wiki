@@ -2,11 +2,11 @@ The deployment setup will vary based on the type of bridge you are deploying.  [
 
 * Configure and deploy the [[POA Bridge Smart Contracts|Bridge-Smart-Contracts]].
 
-* Deploy the [[TokenBridge|TokenBridge]] to watch events and process transfer calls.
+* Deploy the [[TokenBridge|TokenBridge]] to watch events and process transfer calls. [[Deployment Playbooks|deployment-playbooks]] can automate some of these processes.
 
-* Deploy the optional Bridge UI.
+* Deploy the optional [[Bridge UI|bridge-ui]].
 
-* Launch the bridge monitor.
+* Configure and launch the [[bridge monitor|bridge-monitor]].
 
 Detailed instructions for configuring and launching each component are located in their section.
 
