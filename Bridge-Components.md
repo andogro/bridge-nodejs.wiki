@@ -10,5 +10,5 @@ The POA Bridge is comprised of several elements located in different POA Network
      [Repo](https://github.com/poanetwork/bridge-ui) | Documentation
 * **Bridge Monitor**. A tool for checking balances and unprocessed events in bridged networks.
     [Repo](https://github.com/poanetwork/bridge-monitor) | Documentation
-* **Bridge Deployment Playbooks**. Option playbook which can manage configuration instructions for remote deployments.
+* **Bridge Deployment Playbooks**. Optional playbook which can manage token-bridge configuration instructions for remote deployments.
     [Repo](https://github.com/poanetwork/deployment-bridge) | Documentation
