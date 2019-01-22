@@ -157,6 +157,8 @@ Example Output:  **Note:** The output will depend on your Docker configuration. 
 
 17. git clone https://github.com/poanetwork/bridge-ui.git && cd bridge-ui
 
+**NEED TO COMPLETE THIS SECTION**
+
 Update submodules
 git submodule update --init --recursive --remote
 Install dependencies
