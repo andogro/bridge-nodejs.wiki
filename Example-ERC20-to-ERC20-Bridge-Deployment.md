@@ -59,7 +59,7 @@ For this example we will use a single ETH address - multiple addresses will typi
          * `FOREIGN_UPGRADEABLE_ADMIN_BRIDGE`
          * `VALIDATORS`
       7. Reduce FOREIGN & HOME_MIN_AMOUNT_PER_TX limits to 5000000000000000
-      8. Change FOREIGN_REQUIRED_BLOCK_CONFIRMATIONS to 1
+      8. Change FOREIGN_REQUIRED_BLOCK_CONFIRMATIONS to 1 (to increase speed)
       9. Add placeholder address to FOREIGN_ERC20_TOKEN_ADDRESS. use 0x followed by 40 characters, for example: 0xcafecafecafecafecafecafecafecafecafecafe
       10. Comment out or delete BLOCK_REWARD_ADDRESS
       9. Save the file.
