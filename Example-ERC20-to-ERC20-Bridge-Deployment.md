@@ -130,28 +130,11 @@ Contracts Deployment have been saved to `bridgeDeploymentResults.json`
 
 16. Use Docker to start Bridge Processes:
 
-Build: 
+**Build & Run: **
 VALIDATOR_ADDRESS=<validator address> VALIDATOR_ADDRESS_PRIVATE_KEY=<validator address private key> docker-compose up -d --build
 
-Run Requests:
+**Note:** The output will depend on your Docker configuration. You may need to access the container logs to view.
 
-VALIDATOR_ADDRESS=<validator address> VALIDATOR_ADDRESS_PRIVATE_KEY=<private key> docker-compose exec bridge_affirmation npm run watcher:signature-request
-
-```
-$ docker-compose exec bridge_affirmation npm run watcher:signature-request
-$ docker-compose exec bridge_affirmation npm run watcher:collected-signatures
-$ docker-compose exec bridge_affirmation npm run watcher:affirmation-request
-$ docker-compose exec bridge_affirmation npm run sender:home
-$ docker-compose exec bridge_affirmation npm run sender:foreign
-```
-
-Example Output:  **Note:** The output will depend on your Docker configuration. You may need to access the container logs to view.
-
-```bash
-{"level":30,"time":1539366879816,"msg":"Connected to redis","validator":"0x..........","name":"watcher-signature-request","v":1}
-{"level":30,"time":1539366879880,"msg":"Connected to amqp Broker","validator":"0x..........","name":"watcher-signature-request","v":1}
-{"level":30,"time":1539366885587,"msg":"Found 0 UserRequestForSignature events","validator":"0x..........","name":"watcher-signature-request","v":1}
-```
 
 ### BRIDGE UI
 
