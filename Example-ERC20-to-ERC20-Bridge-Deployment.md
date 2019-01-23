@@ -135,23 +135,34 @@ VALIDATOR_ADDRESS=<validator address> VALIDATOR_ADDRESS_PRIVATE_KEY=<validator a
 
 **Note**: To access the output, view the Docker logs:
 * Find the container name: `docker-compose images`
-* [View the logs](https://docs.docker.com/v17.09/edge/engine/reference/commandline/container_logs/#description) ): `docker container logs [OPTIONS]CONTAINER`
+* [View the logs](https://docs.docker.com/v17.09/edge/engine/reference/commandline/container_logs/#description) : `docker container logs [OPTIONS]CONTAINER`
 
 
 ### BRIDGE UI
 
-17. git clone https://github.com/poanetwork/bridge-ui.git && cd bridge-ui
+17. Return to the `sokol-kovan-bridge` folder and `git clone https://github.com/poanetwork/bridge-ui.git && cd bridge-ui`
 
-**NEED TO COMPLETE THIS SECTION**
+18. Update submodules `git submodule update --init --recursive --remote`
 
-Update submodules
-git submodule update --init --recursive --remote
-Install dependencies
-npm install
-Create a .env file from the example file.env.example
-cp .env.example .env
-Insert the addresses from the bridgeDeploymentResults.json file into the .env file. cat ../poa-bridge-contracts/deploy/bridgeDeploymentResults.json
+19. Install dependencies `npm install`
 
+20. Create a .env file from the example file `cp .env.example .env`
+
+21. Insert appropriate addresses and networks from previous installation steps. Other parameters do not need to change for this tutorial, but can be viewed in the [bridge-ui repo](https://github.com/poanetwork/bridge-ui.git). Save the file.
+ ```bash
+    # HomeBridge address:
+    REACT_APP_HOME_BRIDGE_ADDRESS=0x.. 
+    # ForeignBridge address:
+    REACT_APP_FOREIGN_BRIDGE_ADDRESS=0x..
+    # https public RPC node for Foreign network
+    REACT_APP_FOREIGN_HTTP_PARITY_URL=https://kovan.infura.io
+    # public RPC node for Home network 
+    REACT_APP_HOME_HTTP_PARITY_URL=https://sokol.poa.network 
+```
+
+22. Build the UI `npm run start`
+
+23. To transfer tokens, login to a web3 wallet like Nifty Wallet and ensure it is funded for both sides of the bridge.
 
 
 
