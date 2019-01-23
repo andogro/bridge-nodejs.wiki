@@ -78,7 +78,7 @@ pending txHash 0x....
 Token deployment is completed
 ```
 
-9. Copy the [Foreign] ERC20 Token from the step above. Paste into BlockScout (be sure to select Kovan network from dropdown) to verify token creation.
+9. Copy the newly created [Foreign] ERC20 Token from step 8. Paste into BlockScout (be sure to select Kovan network from dropdown) to verify token creation.
 
 10. Change .env parameters for Sokol (Home Network) deployment
     1. `vim deploy/.env`
@@ -133,7 +133,9 @@ Contracts Deployment have been saved to `bridgeDeploymentResults.json`
 **Build & Run:**
 VALIDATOR_ADDRESS=<validator address> VALIDATOR_ADDRESS_PRIVATE_KEY=<validator address private key> docker-compose up -d --build
 
-**Note**: The output will depend on your Docker configuration. You may need to access the container logs to view.
+**Note**: To access the output, view the Docker logs:
+* Find the container name: `docker-compose images`
+* View the logs: `docker container logs [OPTIONS](https://docs.docker.com/v17.09/edge/engine/reference/commandline/container_logs/#description) CONTAINER NAME`
 
 
 ### BRIDGE UI
