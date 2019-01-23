@@ -135,7 +135,7 @@ VALIDATOR_ADDRESS=<validator address> VALIDATOR_ADDRESS_PRIVATE_KEY=<validator a
 
 **Note**: To access the output, view the Docker logs:
 * Find the container name: `docker-compose images`
-* [View the logs]((https://docs.docker.com/v17.09/edge/engine/reference/commandline/container_logs/#description) ): `docker container logs [OPTIONS]CONTAINER`
+* [View the logs](https://docs.docker.com/v17.09/edge/engine/reference/commandline/container_logs/#description) ): `docker container logs [OPTIONS]CONTAINER`
 
 
 ### BRIDGE UI
