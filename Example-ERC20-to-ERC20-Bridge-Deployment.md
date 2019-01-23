@@ -130,10 +130,10 @@ Contracts Deployment have been saved to `bridgeDeploymentResults.json`
 
 16. Use Docker to start Bridge Processes:
 
-**Build & Run: **
+**Build & Run:**
 VALIDATOR_ADDRESS=<validator address> VALIDATOR_ADDRESS_PRIVATE_KEY=<validator address private key> docker-compose up -d --build
 
-**Note:** The output will depend on your Docker configuration. You may need to access the container logs to view.
+**Note**: The output will depend on your Docker configuration. You may need to access the container logs to view.
 
 
 ### BRIDGE UI
