@@ -24,12 +24,13 @@ An additional tutorial which uses Truffle to create sample smart contracts is lo
 
 ### Setup
 
-For this example we will use a single ETH address - multiple addresses will typically be used for a production setup. 
+For this example we will use one ETH address for deployment and a second ETH address to function as the wallet for transactions. Multiple addresses will typically be used for a production setup. 
 
 1. Prepare a temporary ETH address for deployment by creating a new wallet account. This wallet address will be used for deploying bridge contracts to both networks, as the bridge contracts management wallet, and as the validator's wallet address.  There are several ways to do this - here we use MyEtherWallet.com. 
    1. Go to [MyEtherWallet.com](http://www.myetherwallet.com), enter an easy to remember password, and click Create New Wallet
    2. Download the keystore file and access your wallet using this file
    3. Save the wallet address and private key in a text file.
+   4. Repeat the process to create a second wallet - this wallet will be used for testing the bridge.
 
 2. Fund the test accounts.
    1. Fund the Home account using the [POA Sokol Faucet](https://faucet-sokol.herokuapp.com/)
@@ -47,18 +48,17 @@ For this example we will use a single ETH address - multiple addresses will typi
 6. Set deployment parameters in the new file `vim deploy/.env`
    1. **ERC20 - ERC20**
       1. Use `BRIDGE_MODE=ERC_TO_ERC`, comment out or delete other modes
-      2. Add `DEPLOYMENT_ACCOUNT_PRIVATE_KEY` from text file
+      2. Add `DEPLOYMENT_ACCOUNT_PRIVATE_KEY` of wallet 1 from text file
       3. Add a name for `BRIDGEABLE_TOKEN_NAME` and `BRIDGEABLE_TOKEN_SYMBOL`
-      4. Change urls - for this example keep `HOME_RPC_URL` as sokol and change `FOREIGN_RPC_URL` to kovan.infura.io
-      5. Copy address from text file and add to Home and Foreign parameters: 
-         * `HOME_OWNER_MULTISIG`
-         * `HOME_UPGRADEABLE_ADMIN_VALIDATORS`
-         * `HOME_UPGRADEABLE_ADMIN_BRIDGE`
-         * `FOREIGN_OWNER_MULTISIG`
-         * `FOREIGN_UPGRADEABLE_ADMIN_VALIDATORS`
-         * `FOREIGN_UPGRADEABLE_ADMIN_BRIDGE`
+      4. Change urls - for this example keep `HOME_RPC_URL` as https://sokol.poa.network and change `FOREIGN_RPC_URL` to https://kovan.infura.io
+      5. Copy wallet 1 address from text file and add to Home and Foreign parameters: 
+         * `HOME_BRIDGE_OWNER`
+         * `HOME_VALIDATORS_OWNER`
+         * `HOME_UPGRADEABLE_ADMIN`
+         * `FOREIGN_BRIDGE_OWNER`
+         * `FOREIGN_VALIDATORS_OWNER`
+         * `FOREIGN_UPGRADEABLE_ADMIN`
          * `VALIDATORS`
-      7. Reduce FOREIGN & HOME_MIN_AMOUNT_PER_TX limits to 5000000000000000
       8. Change FOREIGN_REQUIRED_BLOCK_CONFIRMATIONS to 1 (to increase speed)
       9. Add placeholder address to FOREIGN_ERC20_TOKEN_ADDRESS. use 0x followed by 40 characters, for example: 0xcafecafecafecafecafecafecafecafecafecafe
       10. Comment out or delete BLOCK_REWARD_ADDRESS
@@ -77,7 +77,6 @@ pending txHash 0x....
 
 Token deployment is completed
 ```
-
 9. Copy the newly created [Foreign] ERC20 Token from step 8. Paste into BlockScout (be sure to select Kovan network from dropdown) to verify token creation.
 
 10. Change .env parameters for Sokol (Home Network) deployment
@@ -137,8 +136,8 @@ Contracts Deployment have been saved to `bridgeDeploymentResults.json`
 `VALIDATOR_ADDRESS=<validator address> VALIDATOR_ADDRESS_PRIVATE_KEY=<validator address private key> docker-compose up --detach`
 
 **Note**: To access the output, view the Docker logs:
-* Find the container name: `docker-compose images`
-* [View the logs](https://docs.docker.com/v17.09/edge/engine/reference/commandline/container_logs/#description) : `docker container logs [OPTIONS]CONTAINER`
+* `chdir` to the directory where `docker-compose.yml` used to run the bridge instance is located
+* [View the logs](https://docs.docker.com/v17.09/compose/reference/logs/) : `docker-compose logs`
 
 
 ### BRIDGE UI
@@ -165,7 +164,26 @@ Contracts Deployment have been saved to `bridgeDeploymentResults.json`
 
 22. Build the UI `npm run start`
 
-23. To transfer tokens, login to a web3 wallet like Nifty Wallet and ensure it is funded for both sides of the bridge.
+### Transfer Tokens
 
+23. Using a web3 wallet like [Nifty Wallet], import wallet #1 and add the new token.
+    * Click on Account and scroll down to Import Account
+    * Type in Private Key
+    * Switch to Kovan TestNet
+    * Click on Tokens -> Add Tokens
+    * Enter ERC20 Address from step 15
+
+24. Send an amount of tokens to wallet #2. You can use MEW to send these tokens. 
+    * Login to MEW
+    * Use private key to access the wallet
+    * Connect to Kovan Network
+    * Scroll down to token balances
+    * Enter in ERC20 Address, Token Name, and 18 for decimal count
+    * Enter in Amount of tokens to send and address for wallet #2
+    * send tokens
+
+You will use this wallet to interact with the bridge as using the same wallet that is setup for validation may cause incompatibility issues.
+
+23. Login to wallet #2 (import into Nifty wallet) to interact with the bridge. Be sure you select the correct network from the dropdown for POA Sokol and Kovan.
 
 
