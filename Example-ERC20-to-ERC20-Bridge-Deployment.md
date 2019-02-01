@@ -173,7 +173,7 @@ Contracts Deployment have been saved to `bridgeDeploymentResults.json`
     * Click on Tokens -> Add Tokens
     * Enter ERC20 Address from step 15
 
-24. Send an amount of tokens to wallet #2. You can use MEW to send these tokens. 
+24. Send an amount of tokens to wallet #2. You can use MEW to send these tokens. You will use this second wallet as an account to interact with the bridge - using the same wallet that is setup for validation may cause incompatibility issues.
     * Login to [MyEtherWallet.com](http://www.myetherwallet.com)
     * Use private key to access the wallet
     * Connect to Kovan Network
@@ -182,6 +182,4 @@ Contracts Deployment have been saved to `bridgeDeploymentResults.json`
     * Enter in Amount of tokens to send and address for wallet #2
     * Send tokens
 
-You will use this second wallet to interact with the bridge as using the same wallet that is setup for validation may cause incompatibility issues.
-
-23. Login to wallet #2 (login and import into Nifty wallet) to interact with the bridge. Be sure you select the correct network from the Nifty Wallet dropdown for POA Sokol and Kovan testnet. 
+24. Login to wallet #2 (login and import into Nifty wallet) to interact with the bridge. Be sure you select the correct network from the Nifty Wallet dropdown for POA Sokol and Kovan testnet. 
