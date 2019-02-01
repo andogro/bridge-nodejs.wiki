@@ -22,7 +22,7 @@ An additional tutorial which uses Truffle to create sample smart contracts is lo
 
 ## Example
 
-### Setup
+### SETUP
 
 To make this example deployment more simple we use **one** ETH address for deployment and a second ETH address to function as the wallet for transactions. Multiple addresses will typically be used in a production setup. 
 
@@ -39,7 +39,7 @@ To make this example deployment more simple we use **one** ETH address for deplo
 3. Create an empty folder for setting up your bridge. In this example we call it `sokol-kovan-bridge`.
 `mkdir sokol-kovan-bridge && cd sokol-kovan-bridge`  
 
-### Smart Contracts
+### SMART CONTRACTS
 
 4. Clone contracts repository. `git clone https://github.com/poanetwork/poa-bridge-contracts && cd poa-bridge-contracts`
 
@@ -164,7 +164,7 @@ Contracts Deployment have been saved to `bridgeDeploymentResults.json`
 
 22. Build the UI `npm run start`. The default local interface should be deployed on http://localhost:3000/
 
-### Transfer Tokens
+### TRANSFER TOKENS
 
 23. Using a web3 wallet like [Nifty Wallet](https://chrome.google.com/webstore/detail/nifty-wallet/jbdaocneiiinmjbjlgalhcelgbejmnid?hl=en), import wallet #1 and add the new token.
     * Click on Account and scroll down to Import Account
@@ -182,4 +182,4 @@ Contracts Deployment have been saved to `bridgeDeploymentResults.json`
     * Enter in Amount of tokens to send and address for wallet #2
     * Send tokens
 
-24. Login to wallet #2 (login and import into Nifty wallet) to interact with the bridge. Be sure you select the correct network from the Nifty Wallet dropdown for POA Sokol and Kovan testnet. 
+25. Login to wallet #2 (login and import into Nifty wallet) to interact with the bridge. Be sure you select the correct network from the Nifty Wallet dropdown for POA Sokol and Kovan testnet. 
