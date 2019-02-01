@@ -1,6 +1,6 @@
 The following provides an example installation of an ERC20-ERC20 bridge, using the POA Sokol and Ethereum Kovan testnets. We use Docker containers to simplify TokenBridge deployment. 
 
-An additional tutorial which uses Truffle to create sample smart contracts is located [here](https://beta.kauri.io/article/19072f7340184628b47c0d86e7feac6d). **Note:** the truffle tutorial uses previous versions of the contracts.
+An additional tutorial which uses Truffle to create sample smart contracts is located [here](https://beta.kauri.io/article/19072f7340184628b47c0d86e7feac6d). **Note:** the Truffle tutorial uses previous versions of the contracts which do not include several of the current parameters.
 
 ## Repositories
 
