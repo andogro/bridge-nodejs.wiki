@@ -5,7 +5,7 @@ An additional tutorial which uses Truffle to create sample smart contracts is lo
 ## Repositories
 
 * Bridge Smart Contracts: https://github.com/poanetwork/poa-bridge-contracts  
-  [Release: 1.2](https://github.com/poanetwork/poa-bridge-contracts/releases/tag/1.2)
+  [Release: 2.2](https://github.com/poanetwork/poa-bridge-contracts/releases/tag/2.2)
 
 * TokenBridge: https://github.com/poanetwork/token-bridge.git  
   [Release: 1.1.0](https://github.com/poanetwork/token-bridge/releases/tag/1.1.0)
