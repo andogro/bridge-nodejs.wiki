@@ -59,14 +59,14 @@ To make this example deployment more simple we use **one** ETH address for deplo
          * `FOREIGN_VALIDATORS_OWNER`
          * `FOREIGN_UPGRADEABLE_ADMIN`
          * `VALIDATORS`
-      8. Change FOREIGN_REQUIRED_BLOCK_CONFIRMATIONS to 1 (to increase speed)
-      9. Add placeholder address to FOREIGN_ERC20_TOKEN_ADDRESS. use 0x followed by 40 characters, for example: 0xcafecafecafecafecafecafecafecafecafecafe
-      10. Comment out or delete BLOCK_REWARD_ADDRESS
+      8. Change `FOREIGN_REQUIRED_BLOCK_CONFIRMATIONS` to 1 (to increase speed)
+      9. Add placeholder address to `FOREIGN_ERC20_TOKEN_ADDRESS`. use 0x followed by 40 characters, for example: 0xcafecafecafecafecafecafecafecafecafecafe
+      10. Comment out or delete `BLOCK_REWARD_ADDRESS`
       9. Save the file.
 
-7. Prepare the Docker container:  docker-compose up --build
+7. Prepare the Docker container:  `docker-compose up --build`
    
-8. Deploy a Foreign test token:  `./deploy.sh token`  Note: Accounts must be funded (step 2).
+8. Deploy a Foreign test token:  `./deploy.sh token`  Note: Account must be funded (step 2).
 
 ```Bash example
 [Foreign] deploying ERC20 token
@@ -77,12 +77,12 @@ pending txHash 0x....
 
 Token deployment is completed
 ```
-9. Copy the newly created [Foreign] ERC20 Token from step 8. Paste into BlockScout (be sure to select Kovan network from dropdown) to verify token creation.
+9. Copy the newly created `[Foreign] ERC20 Token` from step 8. Paste into [BlockScout](https://blockscout.com/eth/kovan) (be sure Kovan network is selected from dropdown) to verify token creation.
 
-10. Change .env parameters for Sokol (Home Network) deployment
+10. Return to the .env file and change parameters for Sokol (Home Network) deployment
     1. `vim deploy/.env`
-    2. Change TOKEN_NAME to 'Demo Token in Sokol'
-    3. Paste in FOREIGN_ERC20_TOKEN_ADDRESS from step 7
+    2. Change `TOKEN_NAME` to 'Demo Token in Sokol'
+    3. Paste in `FOREIGN_ERC20_TOKEN_ADDRESS` from step 7
     4. Save
 
 11. Deploy the contract `./deploy.sh`. When contracts are deployed successfully, you will see the output.
@@ -116,16 +116,16 @@ Contracts Deployment have been saved to `bridgeDeploymentResults.json`
 
 14. Copy .env.example file `cp .env.example .env`
 
-15. Update variables in .env according to JSON output in step 12:
+15. Update the following variables in .env according to JSON output in step 12:
 **ERC20_to_ERC20**
-* HOME_RPC_URL
-* FOREIGN_RPC_URL
-* HOME_BRIDGE_ADDRESS
-* FOREIGN_BRIDGE_ADDRESS
-* ERC20_TOKEN_ADDRESS
-* VALIDATOR_ADDRESS_PRIVATE_KEY
-* HOME_START_BLOCK
-* FOREIGN_START_BLOCK
+* HOME_RPC_URL=https://sokol.poa.network
+* FOREIGN_RPC_URL=https://kovan.infura.io
+* HOME_BRIDGE_ADDRESS=0x..
+* FOREIGN_BRIDGE_ADDRESS=0x..
+* ERC20_TOKEN_ADDRESS=0x..
+* VALIDATOR_ADDRESS_PRIVATE_KEY=<private_key>
+* HOME_START_BLOCK=<block_number>
+* FOREIGN_START_BLOCK=<block_number>
 
 16. Use Docker to start Bridge Processes:
 
@@ -162,11 +162,11 @@ Contracts Deployment have been saved to `bridgeDeploymentResults.json`
     REACT_APP_HOME_HTTP_PARITY_URL=https://sokol.poa.network 
 ```
 
-22. Build the UI `npm run start`
+22. Build the UI `npm run start`. The default local interface should be deployed on http://localhost:3000/
 
 ### Transfer Tokens
 
-23. Using a web3 wallet like [Nifty Wallet], import wallet #1 and add the new token.
+23. Using a web3 wallet like [Nifty Wallet](https://chrome.google.com/webstore/detail/nifty-wallet/jbdaocneiiinmjbjlgalhcelgbejmnid?hl=en), import wallet #1 and add the new token.
     * Click on Account and scroll down to Import Account
     * Type in Private Key
     * Switch to Kovan TestNet
@@ -174,16 +174,14 @@ Contracts Deployment have been saved to `bridgeDeploymentResults.json`
     * Enter ERC20 Address from step 15
 
 24. Send an amount of tokens to wallet #2. You can use MEW to send these tokens. 
-    * Login to MEW
+    * Login to [MyEtherWallet.com](http://www.myetherwallet.com)
     * Use private key to access the wallet
     * Connect to Kovan Network
     * Scroll down to token balances
     * Enter in ERC20 Address, Token Name, and 18 for decimal count
     * Enter in Amount of tokens to send and address for wallet #2
-    * send tokens
+    * Send tokens
 
-You will use this wallet to interact with the bridge as using the same wallet that is setup for validation may cause incompatibility issues.
+You will use this second wallet to interact with the bridge as using the same wallet that is setup for validation may cause incompatibility issues.
 
-23. Login to wallet #2 (import into Nifty wallet) to interact with the bridge. Be sure you select the correct network from the dropdown for POA Sokol and Kovan.
-
-
+23. Login to wallet #2 (login and import into Nifty wallet) to interact with the bridge. Be sure you select the correct network from the Nifty Wallet dropdown for POA Sokol and Kovan testnet. 
